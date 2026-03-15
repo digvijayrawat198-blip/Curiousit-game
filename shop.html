@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🧪Utility lab</title>
+
+<style>
+body{
+    background:#0b132b;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+#login{
+    margin-top:80px;
+}
+
+input{
+    padding:10px;
+    font-size:18px;
+    border-radius:8px;
+    border:none;
+}
+
+#lab{
+    display:none;
+    width:650px;
+    margin:auto;
+    margin-top:40px;
+    background:#1c2541;
+    padding:20px;
+    border-radius:15px;
+}
+
+.item{
+    background:#3a506b;
+    margin:15px;
+    padding:15px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    background:#5bc0be;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{
+    background:#6fffe9;
+}
+
+#coins{
+    font-size:22px;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧪 Utility Lab – Power Laboratory</h1>
+
+<div id="login">
+<h2>Enter Your Science ID</h2>
+<input id="username" placeholder="Your Player Name">
+<br><br>
+<button onclick="openLab()">Enter Utility Lab</button>
+</div>
+
+<div id="lab">
+
+<div id="coins">🪙 SciCoins: <span id="coinCount">0</span></div>
+
+<div class="item">
+<div>⏳ Time Freeze<br>Freeze Bot for 3 sec</div>
+<div>50 🪙 <button onclick="buy('freeze',50)">Buy</button></div>
+</div>
+
+<div class="item">
+<div>🧠 50-50 Helper<br>Remove 2 wrong options</div>
+<div>70 🪙 <button onclick="buy('fifty',70)">Buy</button></div>
+</div>
+
+<div class="item">
+<div>⚡ Instant Answer<br>Auto correct answer</div>
+<div>100 🪙 <button onclick="buy('instant',100)">Buy</button></div>
+</div>
+
+<div class="item">
+<div>🛡 Shield<br>Wrong answer protection</div>
+<div>60 🪙 <button onclick="buy('shield',60)">Buy</button></div>
+</div>
+
+</div>
+
+<script>
+let playerName="";
+let sciCoins=0;
+let freeze=0,fifty=0,instant=0,shield=0;
+
+function openLab(){
+    playerName=document.getElementById("username").value;
+    if(playerName==""){alert("Enter Player Name!");return;}
+
+    sciCoins=parseInt(localStorage.getItem(playerName+"_coins"))||0;
+    freeze=parseInt(localStorage.getItem(playerName+"_freeze"))||0;
+    fifty=parseInt(localStorage.getItem(playerName+"_fifty"))||0;
+    instant=parseInt(localStorage.getItem(playerName+"_instant"))||0;
+    shield=parseInt(localStorage.getItem(playerName+"_shield"))||0;
+
+    document.getElementById("login").style.display="none";
+    document.getElementById("lab").style.display="block";
+    document.getElementById("coinCount").innerText=sciCoins;
+}
+
+function buy(item,cost){
+    if(sciCoins<cost){alert("Not enough SciCoins!");return;}
+    sciCoins-=cost;
+
+    if(item=="freeze") freeze++;
+    if(item=="fifty") fifty++;
+    if(item=="instant") instant++;
+    if(item=="shield") shield++;
+
+    localStorage.setItem(playerName+"_coins",sciCoins);
+    localStorage.setItem(playerName+"_freeze",freeze);
+    localStorage.setItem(playerName+"_fifty",fifty);
+    localStorage.setItem(playerName+"_instant",instant);
+    localStorage.setItem(playerName+"_shield",shield);
+
+    document.getElementById("coinCount").innerText=sciCoins;
+
+    alert("Purchased "+item.toUpperCase()+"!");
+}
+</script>
+
+</body>
+</html>
